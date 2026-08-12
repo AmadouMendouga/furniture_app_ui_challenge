@@ -99,7 +99,7 @@ class CategoriesCard extends StatelessWidget {
                     itemBuilder: (BuildContext context, int index) {
                       return InkWell(
                         onTap: () {
-                          final _offset = (catListKey.currentContext!
+                          final offset = (catListKey.currentContext!
                                   .findRenderObject() as RenderBox)
                               .localToGlobal(Offset.zero);
                           Navigator.push(
@@ -108,7 +108,7 @@ class CategoriesCard extends StatelessWidget {
                               pageBuilder: (context, animation1, animation2) =>
                                   DetailsPage(
                                       selectedCat: index,
-                                      catListOffset: _offset),
+                                      catListOffset: offset),
                               transitionDuration:
                                   const Duration(milliseconds: 150),
                               transitionsBuilder: (_, a, __, c) =>
