@@ -4,10 +4,9 @@ import 'package:furnitures_app/pages/details/details_page.dart';
 import 'package:furnitures_app/widgets/category_widget.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-// ignore: must_be_immutable
 class CategoriesCard extends StatelessWidget {
-  CategoriesCard({super.key});
-  GlobalKey catListKey = GlobalKey();
+  const CategoriesCard({super.key, required this.catListKey});
+  final GlobalKey catListKey;
 
   @override
   Widget build(BuildContext context) {

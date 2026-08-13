@@ -5,7 +5,8 @@ import 'package:furnitures_app/pages/home/widgets/product_card.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RecommendedProducts extends StatelessWidget {
-  const RecommendedProducts({super.key});
+  const RecommendedProducts({super.key, required this.catListKey});
+  final GlobalKey catListKey;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +39,8 @@ class RecommendedProducts extends StatelessWidget {
             itemBuilder: (BuildContext context, int index) {
               return ProductCard(
                 product: recommendations[index],
+                catListKey: catListKey,
+                selectedCat: index % categories.length,
               );
             },
           ),

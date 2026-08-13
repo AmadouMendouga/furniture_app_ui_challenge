@@ -12,6 +12,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final GlobalKey catListKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,8 +24,8 @@ class _HomePageState extends State<HomePage> {
             child: Column(
               children: [
                 const Header(),
-                CategoriesCard(),
-                const RecommendedProducts()
+                CategoriesCard(catListKey: catListKey),
+                RecommendedProducts(catListKey: catListKey)
               ],
             ),
           ),
